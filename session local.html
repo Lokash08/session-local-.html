@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>localStorage & sessionStorage Example</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f3f6ff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+
+    h2 {
+      color: #333;
+    }
+
+    .box {
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      padding: 20px 30px;
+      width: 300px;
+      margin: 15px;
+      text-align: center;
+    }
+
+    button {
+      margin: 5px;
+      padding: 10px 15px;
+      border: none;
+      border-radius: 5px;
+      background-color: #4a90e2;
+      color: white;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background-color: #357ab8;
+    }
+
+    p {
+      color: #444;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>localStorage & sessionStorage Example</h2>
+
+  <div class="box">
+    <h3>Local Storage</h3>
+    <input type="text" id="localInput" placeholder="Enter name"><br>
+    <button onclick="saveLocal()">Save</button>
+    <button onclick="getLocal()">Retrieve</button>
+    <button onclick="clearLocal()">Clear</button>
+    <p id="localResult"></p>
+  </div>
+
+  <div class="box">
+    <h3>Session Storage</h3>
+    <input type="text" id="sessionInput" placeholder="Enter course"><br>
+    <button onclick="saveSession()">Save</button>
+    <button onclick="getSession()">Retrieve</button>
+    <button onclick="clearSession()">Clear</button>
+    <p id="sessionResult"></p>
+  </div>
+
+  <script>
+    // Local Storage functions
+    function saveLocal() {
+      const name = document.getElementById("localInput").value;
+      localStorage.setItem("username", name);
+      document.getElementById("localResult").innerText = "Saved in localStorage!";
+    }
+
+    function getLocal() {
+      const value = localStorage.getItem("username");
+      document.getElementById("localResult").innerText = value 
+        ? "localStorage Value: " + value 
+        : "No value found in localStorage.";
+    }
+
+    function clearLocal() {
+      localStorage.removeItem("username");
+      document.getElementById("localResult").innerText = "localStorage cleared.";
+    }
+
+    // Session Storage functions
+    function saveSession() {
+      const course = document.getElementById("sessionInput").value;
+      sessionStorage.setItem("course", course);
+      document.getElementById("sessionResult").innerText = "Saved in sessionStorage!";
+    }
+
+    function getSession() {
+      const value = sessionStorage.getItem("course");
+      document.getElementById("sessionResult").innerText = value 
+        ? "sessionStorage Value: " + value 
+        : "No value found in sessionStorage.";
+    }
+
+    function clearSession() {
+      sessionStorage.removeItem("course");
+      document.getElementById("sessionResult").innerText = "sessionStorage cleared.";
+    }
+  </script>
+
+</body>
+</html>
